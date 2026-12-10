@@ -52,47 +52,70 @@ if ( ! function_exists( 'accepta_posted_by' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'accepta_entry_footer' ) ) :
+if ( ! function_exists( 'accepta_entry_footer_taxonomies' ) ) :
 	/**
-	 * Prints HTML with meta information for the categories, tags and comments.
+	 * Prints category and tag links for posts.
+	 *
+	 * @return void
 	 */
-	function accepta_entry_footer() {
-		// Hide category and tag text for pages.
-		if ( 'post' === get_post_type() ) {
-			/* translators: used between list items, there is a space after the comma */
-			$categories_list = get_the_category_list( esc_html__( ', ', 'accepta' ) );
-			if ( $categories_list ) {
-				/* translators: 1: list of categories. */
-				printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'accepta' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			}
-
-			/* translators: used between list items, there is a space after the comma */
-			$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'accepta' ) );
-			if ( $tags_list ) {
-				/* translators: 1: list of tags. */
-				printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'accepta' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			}
+	function accepta_entry_footer_taxonomies() {
+		if ( 'post' !== get_post_type() ) {
+			return;
 		}
 
-		if ( ! is_single() && ! post_password_required() && ( comments_open() || get_comments_number() ) ) {
-			echo '<span class="comments-link">';
-			comments_popup_link(
-				sprintf(
-					wp_kses(
-						/* translators: %s: post title */
-						__( 'Leave a Comment<span class="screen-reader-text"> on %s</span>', 'accepta' ),
-						array(
-							'span' => array(
-								'class' => array(),
-							),
-						)
-					),
-					wp_kses_post( get_the_title() )
-				)
-			);
-			echo '</span>';
+		/* translators: used between list items, there is a space after the comma */
+		$categories_list = get_the_category_list( esc_html__( ', ', 'accepta' ) );
+		if ( $categories_list ) {
+			/* translators: 1: list of categories. */
+			printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'accepta' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
+		/* translators: used between list items, there is a space after the comma */
+		$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'accepta' ) );
+		if ( $tags_list ) {
+			/* translators: 1: list of tags. */
+			printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'accepta' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+	}
+endif;
+
+if ( ! function_exists( 'accepta_entry_footer_comments_link' ) ) :
+	/**
+	 * Print the comments popup link on archive views.
+	 *
+	 * @return void
+	 */
+	function accepta_entry_footer_comments_link() {
+		if ( is_single() || post_password_required() || ! ( comments_open() || get_comments_number() ) ) {
+			return;
+		}
+
+		echo '<span class="comments-link">';
+		comments_popup_link(
+			sprintf(
+				wp_kses(
+					/* translators: %s: post title */
+					__( 'Leave a Comment<span class="screen-reader-text"> on %s</span>', 'accepta' ),
+					array(
+						'span' => array(
+							'class' => array(),
+						),
+					)
+				),
+				wp_kses_post( get_the_title() )
+			)
+		);
+		echo '</span>';
+	}
+endif;
+
+if ( ! function_exists( 'accepta_entry_footer_edit_link' ) ) :
+	/**
+	 * Print the edit post link for users who can edit the post.
+	 *
+	 * @return void
+	 */
+	function accepta_entry_footer_edit_link() {
 		edit_post_link(
 			sprintf(
 				wp_kses(
@@ -109,6 +132,17 @@ if ( ! function_exists( 'accepta_entry_footer' ) ) :
 			'<span class="edit-link">',
 			'</span>'
 		);
+	}
+endif;
+
+if ( ! function_exists( 'accepta_entry_footer' ) ) :
+	/**
+	 * Prints HTML with meta information for the categories, tags and comments.
+	 */
+	function accepta_entry_footer() {
+		accepta_entry_footer_taxonomies();
+		accepta_entry_footer_comments_link();
+		accepta_entry_footer_edit_link();
 	}
 endif;
 

@@ -1297,11 +1297,30 @@ function accepta_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'accepta_blog_archive_show_categories',
 		array(
-			'label'       => __( 'Show categories on archives', 'accepta' ),
+			'label'       => __( 'Show categories and tags on archives', 'accepta' ),
 			'description' => __( 'On by default to match previous theme behavior.', 'accepta' ),
 			'section'     => 'accepta_blog_archive',
 			'type'        => 'checkbox',
 			'priority'    => 32,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'accepta_blog_archive_show_comments',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'accepta_blog_archive_show_comments',
+		array(
+			'label'       => __( 'Show comments link on archives', 'accepta' ),
+			'description' => __( 'On by default to match previous theme behavior.', 'accepta' ),
+			'section'     => 'accepta_blog_archive',
+			'type'        => 'checkbox',
+			'priority'    => 33,
 		)
 	);
 
@@ -1320,7 +1339,7 @@ function accepta_customize_register( $wp_customize ) {
 			'description' => __( 'On by default to match previous theme behavior.', 'accepta' ),
 			'section'     => 'accepta_blog_archive',
 			'type'        => 'checkbox',
-			'priority'    => 33,
+			'priority'    => 34,
 		)
 	);
 
@@ -1347,7 +1366,7 @@ function accepta_customize_register( $wp_customize ) {
 				'square'      => __( 'Square (1:1)', 'accepta' ),
 				'natural'     => __( 'Natural (no crop)', 'accepta' ),
 			),
-			'priority'        => 34,
+			'priority'        => 35,
 			'active_callback' => function( $control ) {
 				return 'grid' === $control->manager->get_setting( 'accepta_blog_archive_layout' )->value();
 			},
@@ -1361,6 +1380,63 @@ function accepta_customize_register( $wp_customize ) {
 			'description' => __( 'Options for individual blog posts.', 'accepta' ),
 			'panel'       => 'accepta_blog_panel',
 			'priority'    => 20,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'accepta_blog_single_show_date',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'accepta_blog_single_show_date',
+		array(
+			'label'       => __( 'Show post date', 'accepta' ),
+			'description' => __( 'On by default to match previous theme behavior.', 'accepta' ),
+			'section'     => 'accepta_blog_single',
+			'type'        => 'checkbox',
+			'priority'    => 5,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'accepta_blog_single_show_author',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'accepta_blog_single_show_author',
+		array(
+			'label'       => __( 'Show author', 'accepta' ),
+			'description' => __( 'On by default to match previous theme behavior.', 'accepta' ),
+			'section'     => 'accepta_blog_single',
+			'type'        => 'checkbox',
+			'priority'    => 6,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'accepta_blog_single_show_taxonomies',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'accepta_blog_single_show_taxonomies',
+		array(
+			'label'       => __( 'Show categories and tags', 'accepta' ),
+			'description' => __( 'On by default to match previous theme behavior.', 'accepta' ),
+			'section'     => 'accepta_blog_single',
+			'type'        => 'checkbox',
+			'priority'    => 7,
 		)
 	);
 
@@ -2288,6 +2364,59 @@ function accepta_customize_register( $wp_customize ) {
 				'section'     => 'accepta_woo_single_product',
 				'type'        => 'checkbox',
 				'priority'    => 20,
+			)
+		);
+
+		$wp_customize->add_setting(
+			'accepta_woo_related_products_count',
+			array(
+				'default'           => 3,
+				'sanitize_callback' => function( $input ) {
+					$count = absint( $input );
+					return ( $count >= 1 && $count <= 6 ) ? $count : 3;
+				},
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'accepta_woo_related_products_count',
+			array(
+				'label'       => __( 'Related products count', 'accepta' ),
+				'description' => __( 'Number of related products on the single product page. Default is 3.', 'accepta' ),
+				'section'     => 'accepta_woo_single_product',
+				'type'        => 'number',
+				'input_attrs' => array(
+					'min'  => 1,
+					'max'  => 6,
+					'step' => 1,
+				),
+				'priority'    => 30,
+			)
+		);
+
+		$wp_customize->add_setting(
+			'accepta_woo_related_products_columns',
+			array(
+				'default'           => '3',
+				'sanitize_callback' => function( $input ) {
+					return in_array( (string) $input, array( '2', '3', '4' ), true ) ? (string) $input : '3';
+				},
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'accepta_woo_related_products_columns',
+			array(
+				'label'       => __( 'Related products columns', 'accepta' ),
+				'description' => __( 'Columns for the related products row. Default is 3.', 'accepta' ),
+				'section'     => 'accepta_woo_single_product',
+				'type'        => 'select',
+				'choices'     => array(
+					'2' => __( '2 columns', 'accepta' ),
+					'3' => __( '3 columns', 'accepta' ),
+					'4' => __( '4 columns', 'accepta' ),
+				),
+				'priority'    => 40,
 			)
 		);
 	}

@@ -323,14 +323,15 @@ add_filter( 'woocommerce_sale_flash', 'accepta_woocommerce_sale_flash', 10, 3 );
  * @return array $args related products args.
  */
 function accepta_woocommerce_related_products_args( $args ) {
+	$count   = absint( get_theme_mod( 'accepta_woo_related_products_count', 3 ) );
+	$columns = absint( get_theme_mod( 'accepta_woo_related_products_columns', 3 ) );
+
 	$defaults = array(
-		'posts_per_page' => 3,
-		'columns'        => 3,
+		'posts_per_page' => max( 1, min( 6, $count ) ),
+		'columns'        => in_array( $columns, array( 2, 3, 4 ), true ) ? $columns : 3,
 	);
 
-	$args = wp_parse_args( $defaults, $args );
-
-	return $args;
+	return wp_parse_args( $defaults, $args );
 }
 add_filter( 'woocommerce_output_related_products_args', 'accepta_woocommerce_related_products_args' );
 

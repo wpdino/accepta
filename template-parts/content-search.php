@@ -41,7 +41,7 @@
 		<?php the_excerpt(); ?>
 	</div><!-- .entry-summary -->
 
-	<?php if ( ! function_exists( 'accepta_blog_archive_show_categories' ) || accepta_blog_archive_show_categories() ) : ?>
+	<?php if ( ! function_exists( 'accepta_should_show_post_entry_footer' ) || accepta_should_show_post_entry_footer() ) : ?>
 	<footer class="entry-footer">
 		<?php
 		if ( function_exists( 'accepta_blog_archive_entry_footer' ) ) {

@@ -2,8 +2,8 @@
 Contributors: wpdino
 Requires at least: 5.0
 Tested up to: 6.9
-Stable tag: 1.1.6
-Version: 1.1.6
+Stable tag: 1.1.7
+Version: 1.1.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -59,8 +59,13 @@ Accepta includes standard WordPress widgets and is compatible with all WordPress
 
 == Changelog ==
 
+= 1.1.7 - 2026-12-10 =
+* Added Customizer options for related product count and columns on single product pages (defaults unchanged).
+* Added single post display options for date, author, and categories/tags (defaults match previous behavior).
+* Improved blog archive controls with separate options for categories or tags and the comments link on archives.
+
 = 1.1.6 - 2026-11-18 =
-* Fixed minor issue
+* Fixed a PHP parse error in the post content template that could break blog and archive views.
 
 = 1.1.5 - 2026-11-18 =
 * Added optional selective loading for theme WooCommerce CSS (WooCommerce > General; off by default).
@@ -183,6 +188,12 @@ For support, feature requests, and bug reports, please visit:
 https://wpdino.com
 
 == Upgrade Notice ==
+
+= 1.1.7 =
+Accepta 1.1.7 adds WooCommerce related product controls and single post display options. Archive comments can be toggled separately from categories. All new settings use the same defaults as before.
+
+= 1.1.6 =
+Accepta 1.1.6 fixes a template parse error that could break blog and archive views. No settings changes.
 
 = 1.1.5 =
 Accepta Lite 1.1.5 adds blog archive meta controls, optional WooCommerce CSS loading, breadcrumb structured data, and minicart accessibility improvements. New options are off or use the same defaults as before so existing sites stay unchanged until you change them.

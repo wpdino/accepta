@@ -38,6 +38,16 @@ For theme support and documentation, visit [WPDINO](https://wpdino.com).
 
 ## Changelog
 
+### 1.1.7 (2026-12-10)
+
+* Added Customizer options for related product count and columns on single product pages (defaults unchanged).
+* Added single post display options for date, author, and categories/tags (defaults match previous behavior).
+* Improved blog archive controls with separate options for categories or tags and the comments link on archives.
+
+### 1.1.6 (2026-11-18)
+
+* Fixed a PHP parse error in the post content template that could break blog and archive views.
+
 ### 1.1.5 (2026-11-18)
 
 * Added optional selective loading for theme WooCommerce CSS (WooCommerce > General; off by default).

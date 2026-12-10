@@ -131,6 +131,42 @@ function accepta_blog_archive_show_categories() {
 }
 
 /**
+ * Whether the blog archive should show the comments link in the entry footer.
+ *
+ * @return bool
+ */
+function accepta_blog_archive_show_comments() {
+	return (bool) get_theme_mod( 'accepta_blog_archive_show_comments', true );
+}
+
+/**
+ * Whether single posts should show the date in entry meta.
+ *
+ * @return bool
+ */
+function accepta_blog_single_show_date() {
+	return (bool) get_theme_mod( 'accepta_blog_single_show_date', true );
+}
+
+/**
+ * Whether single posts should show the author in entry meta.
+ *
+ * @return bool
+ */
+function accepta_blog_single_show_author() {
+	return (bool) get_theme_mod( 'accepta_blog_single_show_author', true );
+}
+
+/**
+ * Whether single posts should show categories and tags in the entry footer.
+ *
+ * @return bool
+ */
+function accepta_blog_single_show_taxonomies() {
+	return (bool) get_theme_mod( 'accepta_blog_single_show_taxonomies', true );
+}
+
+/**
  * Whether the blog archive should show featured images.
  *
  * @return bool
@@ -159,6 +195,11 @@ function accepta_get_blog_archive_thumbnail_ratio() {
  * @return void
  */
 function accepta_blog_archive_entry_meta() {
+	if ( is_singular( 'post' ) ) {
+		accepta_blog_single_entry_meta();
+		return;
+	}
+
 	if ( is_singular() ) {
 		accepta_posted_on();
 		accepta_posted_by();
@@ -181,19 +222,73 @@ function accepta_blog_archive_entry_meta() {
 }
 
 /**
- * Output entry footer on archives respecting Customizer toggles.
+ * Output entry meta on single posts respecting Customizer toggles.
+ *
+ * @return void
+ */
+function accepta_blog_single_entry_meta() {
+	if ( accepta_blog_single_show_date() ) {
+		accepta_posted_on();
+	}
+
+	if ( accepta_blog_single_show_author() ) {
+		accepta_posted_by();
+	}
+}
+
+/**
+ * Whether the post entry footer should render for the current view.
+ *
+ * @return bool
+ */
+function accepta_should_show_post_entry_footer() {
+	if ( 'post' !== get_post_type() ) {
+		return true;
+	}
+
+	$can_edit = current_user_can( 'edit_post', get_the_ID() );
+
+	if ( is_singular( 'post' ) ) {
+		return accepta_blog_single_show_taxonomies() || $can_edit;
+	}
+
+	if ( is_singular() ) {
+		return true;
+	}
+
+	return accepta_blog_archive_show_categories()
+		|| accepta_blog_archive_show_comments()
+		|| $can_edit;
+}
+
+/**
+ * Output entry footer on archives and singles respecting Customizer toggles.
  *
  * @return void
  */
 function accepta_blog_archive_entry_footer() {
+	if ( is_singular( 'post' ) ) {
+		if ( accepta_blog_single_show_taxonomies() ) {
+			accepta_entry_footer_taxonomies();
+		}
+		accepta_entry_footer_edit_link();
+		return;
+	}
+
 	if ( is_singular() ) {
 		accepta_entry_footer();
 		return;
 	}
 
 	if ( accepta_blog_archive_show_categories() ) {
-		accepta_entry_footer();
+		accepta_entry_footer_taxonomies();
 	}
+
+	if ( accepta_blog_archive_show_comments() ) {
+		accepta_entry_footer_comments_link();
+	}
+
+	accepta_entry_footer_edit_link();
 }
 
 /**

@@ -19,10 +19,14 @@
 		endif;
 
 		if ( 'post' === get_post_type() ) :
-			$show_meta = is_singular() || (
-				function_exists( 'accepta_blog_archive_show_date' )
-				&& ( accepta_blog_archive_show_date() || accepta_blog_archive_show_author() )
-			);
+			if ( is_singular( 'post' ) && function_exists( 'accepta_blog_single_show_date' ) ) {
+				$show_meta = accepta_blog_single_show_date() || accepta_blog_single_show_author();
+			} elseif ( is_singular() ) {
+				$show_meta = true;
+			} else {
+				$show_meta = function_exists( 'accepta_blog_archive_show_date' )
+					&& ( accepta_blog_archive_show_date() || accepta_blog_archive_show_author() );
+			}
 			if ( $show_meta ) :
 				?>
 				<div class="entry-meta">
@@ -83,7 +87,7 @@
 		?>
 	</div><!-- .entry-content -->
 
-	<?php if ( is_singular() || ( function_exists( 'accepta_blog_archive_show_categories' ) && accepta_blog_archive_show_categories() ) ) : ?>
+	<?php if ( ! function_exists( 'accepta_should_show_post_entry_footer' ) || accepta_should_show_post_entry_footer() ) : ?>
 	<footer class="entry-footer">
 		<?php
 		if ( function_exists( 'accepta_blog_archive_entry_footer' ) ) {
